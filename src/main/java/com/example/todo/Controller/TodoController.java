@@ -1,5 +1,8 @@
 package com.example.todo.Controller;
 
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -60,7 +63,12 @@ public class TodoController {
     public ResponseEntity<Void> deleteTodo(@PathVariable Long id) {
         todoService.deleteTodo(id);
         return ResponseEntity.noContent().build();
+    } @GetMapping("/page")
+    public ResponseEntity<?> pagination(@PageableDefault(
+            page=0,size = 10,sort="id",direction=Sort.Direction.ASC) Pageable pageable){
+        return ResponseEntity.ok(todoService.pagination(pageable));
     }
+
 }
     
 
